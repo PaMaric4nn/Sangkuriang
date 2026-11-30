@@ -1,860 +1,658 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-  <title>NextWatchMedia</title>
-  <meta name="description" content="Discover trending viral videos and the latest stories everyone is talking about in the USA.">
-
-  <!-- Histats Tracking -->
-  <script type="text/javascript">
-    var _Hasync = _Hasync || [];
-    _Hasync.push(['Histats.start', '1,5044824,4,9,110,60,00011111']);
-    _Hasync.push(['Histats.fasi', '1']);
-    _Hasync.push(['Histats.track_hits', '']);
-    (function () {
-      var hs = document.createElement('script');
-      hs.type = 'text/javascript';
-      hs.async = true;
-      hs.src = 'https://s10.histats.com/js15_as.js';
-      (document.head || document.body).appendChild(hs);
-    })();
-  </script>
-
-  <style>
-    :root {
-      --red: #e53945;
-      --red-dark: #c92130;
-      --text: #202124;
-      --muted: #70757a;
-      --border: #eeeeee;
-      --bg: #ffffff;
-      --soft: #fff5f5;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    #particles {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.45;
-    }
-
-    .site-header,
-    main,
-    footer {
-      position: relative;
-      z-index: 1;
-    }
-
-    .site-header {
-      background: rgba(255, 255, 255, 0.96);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(10px);
-    }
-
-    .header-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 15px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: 900;
-      letter-spacing: -1px;
-      white-space: nowrap;
-    }
-
-    .logo span,
-    .footer-logo span {
-      color: var(--red);
-    }
-
-    .header-tag {
-      color: var(--muted);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      font-weight: 700;
-    }
-
-    .nav-bar {
-      border-bottom: 1px solid var(--border);
-      background: #fff;
-    }
-
-    .nav-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      gap: 25px;
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-
-    .nav-inner a {
-      font-size: 13px;
-      font-weight: 700;
-      color: #555;
-      transition: color 0.2s;
-    }
-
-    .nav-inner a:hover,
-    .footer-links a:hover {
-      color: var(--red);
-    }
-
-    .nav-inner .active {
-      color: var(--red);
-    }
-
-    .container {
-      width: min(100% - 32px, 1050px);
-      margin: 0 auto;
-    }
-
-    .page-intro {
-      text-align: center;
-      padding: 38px 0 18px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      color: var(--red);
-      background: var(--soft);
-      border: 1px solid #ffe1e3;
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .page-intro h1 {
-      font-size: clamp(28px, 5vw, 43px);
-      line-height: 1.15;
-      letter-spacing: -1.5px;
-      margin-bottom: 10px;
-    }
-
-    .page-intro h1 span {
-      color: var(--red);
-    }
-
-    .page-intro p {
-      max-width: 620px;
-      margin: 0 auto;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    /* Native ads */
-    .video-native-ad {
-      width: 100%;
-      min-height: 70px;
-      margin: 22px auto;
-      padding: 10px;
-      text-align: center;
-      background: #fff;
-      border: 1px solid #f0f0f0;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .ads-label {
-      color: #999;
-      font-size: 9px;
-      letter-spacing: 1.5px;
-      margin-bottom: 6px;
-      font-weight: 700;
-    }
-
-    .featured-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      overflow: hidden;
-      box-shadow: 0 8px 35px rgba(0, 0, 0, 0.045);
-      margin: 25px auto 35px;
-    }
-
-    .featured-top {
-      padding: 20px 22px 15px;
-    }
-
-    .category {
-      display: inline-block;
-      background: var(--red);
-      color: #fff;
-      padding: 4px 9px;
-      border-radius: 4px;
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      margin-bottom: 10px;
-    }
-
-    .featured-top h2 {
-      font-size: clamp(21px, 4vw, 30px);
-      line-height: 1.25;
-      letter-spacing: -0.7px;
-      margin-bottom: 8px;
-    }
-
-    .featured-top p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* Video thumbnail */
-    .video-link {
-      display: block;
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #fff5f5;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .video-thumbnail {
-      position: absolute;
-      inset: 0;
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-
-    .video-thumbnail.thumbnail-waiting {
-      visibility: hidden;
-      opacity: 0;
-    }
-
-    .video-link:hover .video-thumbnail {
-      transform: scale(1.025);
-    }
-
-    /* Three-second loading screen */
-    .video-loader {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      background: #fff5f5;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
-    }
-
-    .video-loader.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .loader-spinner {
-      width: 43px;
-      height: 43px;
-      border: 4px solid #ffdadd;
-      border-top-color: var(--red);
-      border-radius: 50%;
-      animation: thumbnail-spin 0.8s linear infinite;
-    }
-
-    .loader-text {
-      color: var(--red-dark);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    @keyframes thumbnail-spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    /* Center play button */
-    .thumbnail-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0, 0, 0, 0.12);
-      opacity: 0;
-      visibility: hidden;
-      transition: background 0.25s, opacity 0.35s;
-    }
-
-    .thumbnail-overlay.ready {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .video-link:hover .thumbnail-overlay {
-      background: rgba(0, 0, 0, 0.23);
-    }
-
-    .play-button {
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      background: var(--red);
-      border: 4px solid rgba(255, 255, 255, 0.95);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.28);
-      transition: transform 0.25s, background 0.25s;
-    }
-
-    .video-link:hover .play-button {
-      transform: scale(1.12);
-      background: var(--red-dark);
-    }
-
-    .play-icon {
-      width: 0;
-      height: 0;
-      border-top: 13px solid transparent;
-      border-bottom: 13px solid transparent;
-      border-left: 21px solid #fff;
-      margin-left: 5px;
-    }
-
-    .featured-bottom {
-      padding: 20px 22px 23px;
-    }
-
-    .video-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 15px;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 38px 0 18px;
-      padding-bottom: 12px;
-      border-bottom: 2px solid var(--border);
-    }
-
-    .section-heading h2 {
-      font-size: 23px;
-      letter-spacing: -0.5px;
-    }
-
-    .section-heading h2 span {
-      color: var(--red);
-    }
-
-    .section-heading small {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .stories-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      margin-bottom: 45px;
-    }
-
-    .story-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-
-    .story-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
-    }
-
-    .story-image {
-      min-height: 130px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #fff0f1, #fff8f8);
-      color: var(--red);
-      font-size: 34px;
-    }
-
-    .story-content {
-      padding: 15px;
-    }
-
-    .story-content .story-category {
-      color: var(--red);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      font-weight: 800;
-    }
-
-    .story-content h3 {
-      font-size: 16px;
-      line-height: 1.4;
-      margin-top: 7px;
-    }
-
-    .story-content p {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 8px;
-    }
-
-    footer {
-      position: relative;
-      z-index: 1;
-      border-top: 1px solid var(--border);
-      background: #fff;
-      padding: 28px 16px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .footer-logo {
-      color: var(--text);
-      font-size: 20px;
-      font-weight: 900;
-      margin-bottom: 7px;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 18px;
-      margin: 12px 0;
-    }
-
-    #histats_counter {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      margin: 10px auto;
-    }
-
-    @media (max-width: 700px) {
-      .header-inner {
-        padding: 12px 15px;
-      }
-
-      .logo {
-        font-size: 22px;
-      }
-
-      .header-tag {
-        font-size: 9px;
-        letter-spacing: 0.8px;
-        text-align: right;
-      }
-
-      .nav-inner {
-        gap: 20px;
-        padding: 10px 15px;
-      }
-
-      .page-intro {
-        padding-top: 28px;
-      }
-
-      .container {
-        width: min(100% - 24px, 1050px);
-      }
-
-      .featured-top,
-      .featured-bottom {
-        padding-left: 15px;
-        padding-right: 15px;
-      }
-
-      .play-button {
-        width: 60px;
-        height: 60px;
-      }
-
-      .play-icon {
-        border-top-width: 10px;
-        border-bottom-width: 10px;
-        border-left-width: 16px;
-      }
-
-      .stories-grid {
-        grid-template-columns: 1fr;
-        gap: 13px;
-      }
-
-      .story-card {
-        display: grid;
-        grid-template-columns: 105px 1fr;
-      }
-
-      .story-image {
-        min-height: 100%;
-        font-size: 27px;
-      }
-
-      .story-content {
-        padding: 12px;
-      }
-
-      .story-content h3 {
-        font-size: 14px;
-      }
-
-      .section-heading h2 {
-        font-size: 20px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="NextWatchVidioUS - Discover trending viral videos from the USA.">
+<title>NextWatchVidioUS |ArabellaHub</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #080b12;
+  --panel: #111827;
+  --accent: #ff3158;
+  --text: #f8fafc;
+  --muted: #9ca3af;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+.container {
+  width: 92%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+header {
+  background: #0d111c;
+  border-bottom: 1px solid #252c3c;
+  padding: 20px 0;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.ad-slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 50px;
+  margin: 16px auto;
+  overflow: hidden;
+  text-align: center;
+}
+
+.ad-slot iframe {
+  max-width: 100%;
+}
+
+.ads-label {
+  color: #8b93a5;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+}
+
+.hero {
+  text-align: center;
+  padding: 25px 0 10px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: clamp(29px, 6vw, 44px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+h1 span {
+  color: var(--accent);
+}
+
+.subtitle {
+  color: #a6afc0;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 8px 13px;
+  border: 1px solid #343b4e;
+  border-radius: 30px;
+  color: #ff6680;
+  font-size: 12px;
+}
+
+.video-section {
+  padding: 18px 0 30px;
+}
+
+.section-title {
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.video-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid #29354b;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.video-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #080b12;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 15px;
+}
+
+.spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid #343b4e;
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#loaderText {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.play-button {
+  margin-top: 13px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.video-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 4px;
+  border-bottom: 1px solid #252c3c;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #f8fafc;
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+  text-align: left;
+}
+
+.stat-icon {
+  font-size: 23px;
+  color: var(--accent);
+}
+
+.stat-item strong {
+  display: block;
+  font-size: 14px;
+}
+
+.stat-item small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.like-button {
+  cursor: pointer;
+}
+
+.like-button.liked .stat-icon {
+  color: #ff3158;
+}
+
+.watch-full-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin: 16px 0;
+  padding: 16px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff3158, #d90b43);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 5px 20px #ff31582b;
+  transition: transform .2s, opacity .2s;
+}
+
+.watch-full-button:hover {
+  transform: translateY(-2px);
+  opacity: .92;
+}
+
+.watch-full-button .arrow {
+  margin-left: auto;
+  font-size: 19px;
+}
+
+.video-caption {
+  padding: 16px;
+  margin-top: 12px;
+  background: var(--panel);
+  border: 1px solid #252c3c;
+  border-radius: 12px;
+}
+
+.video-caption h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.video-caption p {
+  color: #a6afc0;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.notice {
+  margin-top: 12px;
+  color: #929bad;
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+footer {
+  border-top: 1px solid #252c3c;
+  padding: 22px 0;
+  color: #8d96a8;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 21px;
+  }
+
+  .video-caption h2 {
+    font-size: 16px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <canvas id="particles" aria-hidden="true"></canvas>
+<header>
+  <div class="container">
+    <div class="logo">NextWatch<span>VidioUS</span></div>
+  </div>
+</header>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="/" class="logo">Next<span>Watch</span>Vidio USA</a>
-      <div class="header-tag">What's Trending Now</div>
+<main class="container">
+
+  <!-- WEBSITE TITLE -->
+  <section class="hero">
+    <p class="eyebrow">YOUR DAILY VIRAL DESTINATION</p>
+
+    <h1>NextWatch<span>VidioUS</span></h1>
+
+    <p class="subtitle">
+      Discover viral videos, trending moments and
+      entertaining clips from across the USA.
+    </p>
+
+    <span class="badge">🇺🇸 USA VIRAL VIDEO</span>
+  </section>
+
+  <!-- NATIVE BANNER 1: BELOW THE TITLE -->
+  <div class="ad-slot top-native-ad">
+    <div class="ads-label">ADVERTISEMENT</div>
+
+    <div id="native-ad-top">
+      <script data-cfasync="false" async
+        type="text/javascript"
+        src="//qw.rolledipocras.com/tiTtAiKEeLuZ/151239"></script>
+    </div>
+  </div>
+
+  <!-- NATIVE BANNER 2: BELOW BANNER 1 -->
+  <div class="ad-slot video-native-ad">
+    <div class="ads-label">ADVERTISEMENT</div>
+
+    <div id="native-ad-script-slot">
+      <script data-cfasync="false" async
+        type="text/javascript"
+        src="//ju.bionomysolera.com/tKxL7nY316cl3r5/155722"></script>
+    </div>
+  </div>
+  <!-- SINGLE VIDEO -->
+  <section class="video-section">
+
+    <h2 class="section-title">🔥 Featured Video</h2>
+
+    <div class="video-box">
+
+      <!-- LOADING -->
+      <div class="video-loader" id="videoLoader">
+        <div class="spinner" id="spinner"></div>
+        <p id="loaderText">Preparing your video...</p>
+
+        <button
+          class="play-button"
+          id="retryButton"
+          type="button"
+          hidden>
+          ▶ Play Video
+        </button>
+      </div>
+
+      <!-- VIDEO PLAYER -->
+      <video
+        id="player"
+        controls
+        playsinline
+        webkit-playsinline
+        muted
+        preload="none">
+
+        <source id="videoSource" src="" type="video/mp4">
+
+        Your browser does not support video playback.
+      </video>
+
     </div>
 
-    <nav class="nav-bar" aria-label="Main navigation">
-      <div class="nav-inner">
-        <a href="#" class="active">HOME</a>
-        <a href="#featured">TRENDING VIDEOS</a>
-        <a href="#latest">LATEST STORIES</a>
-        <a href="#footer">ABOUT US</a>
-      </div>
-    </nav>
-  </header>
+    <!-- VIEWS AND LIKES -->
+    <div class="video-stats">
 
-  <main class="container">
+      <div class="stat-item">
+        <span class="stat-icon">▶</span>
 
-    <section class="page-intro">
-      <div class="eyebrow">🔥 The Internet Is Talking</div>
-      <h1>What's <span>Going Viral</span> Today?</h1>
-      <p>
-        Discover trending videos, viral moments, and stories everyone is talking about.
-      </p>
-    </section>
-
-    <!-- NATIVE AD BANNER 1 -->
-    <div class="video-native-ad">
-      <div class="ads-label">ADVERTISEMENT</div>
-      <div>
-        <script
-          data-cfasync="false"
-          async
-          type="text/javascript"
-          src="//qw.rolledipocras.com/tiTtAiKEeLuZ/151239">
-        </script>
-      </div>
-    </div>
-    <!-- END NATIVE AD BANNER 1 -->
-    <div
-      class="video-native-ad"
-      style="margin:19px 12px 0;"
-    >
-      <div class="ads-label">ADVERTISEMENT</div>
-
-      <div id="native-ad-script-slot">
-        <script
-          data-cfasync="false"
-          async
-          type="text/javascript"
-          src="//ju.bionomysolera.com/tKxL7nY316cl3r5/155722">
-        </script>
-      </div>
-
-    </div>
-    <!-- FEATURED VIDEO -->
-    <section id="featured" class="featured-card">
-
-      <div class="featured-top">
-        <span class="category">Trending Video</span>
-
-        <h2>
-          The Viral Video Everyone Is Talking About Right Now
-        </h2>
-
-        <p>
-          Take a look at the clip that's getting attention online.
-        </p>
-      </div>
-
-
-      <!--
-        SATU-SATUNYA LINK TUJUAN SMART LINK
-        Tombol play di tengah foto menggunakan link ini.
-      -->
-      <a
-        class="video-link"
-        id="featured-video-link"
-        href="https://pamaric4nn.github.io/blog/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Watch the featured video"
-      >
-
-        <img
-          class="video-thumbnail thumbnail-waiting"
-          id="featured-thumbnail"
-          src="https://cdn.aceimg.com/HiarbggPg.jpg"
-          alt="Featured trending video thumbnail"
-          loading="eager"
-          fetchpriority="high"
-        >
-
-        <div
-          class="video-loader"
-          id="thumbnail-loader"
-        >
-          <div class="loader-spinner"></div>
-          <div class="loader-text">
-            Loading featured video...
-          </div>
+        <div>
+          <strong id="viewCount">125.8K</strong>
+          <small>Views</small>
         </div>
+      </div>
 
-        <!-- ONLY ONE PLAY BUTTON -->
-        <span
-          class="thumbnail-overlay"
-          id="thumbnail-overlay"
-          aria-hidden="true"
-        >
-          <span class="play-button">
-            <span class="play-icon"></span>
-          </span>
-        </span>
+      <button
+        class="stat-item like-button"
+        id="likeButton"
+        type="button"
+        aria-pressed="false">
 
-      </a>
+        <span class="stat-icon" id="likeIcon">♡</span>
 
-
-      <div class="featured-bottom">
-
-        <div class="video-meta">
-          <span>▶ Featured Clip</span>
-          <span>•</span>
-          <span>Trending Now</span>
+        <div>
+          <strong id="likeCount">8.4K</strong>
+          <small>Likes</small>
         </div>
+      </button>
 
-      </div>
+    </div>
 
-    </section>
-    <!-- END FEATURED VIDEO -->
-
-
-    <!-- NATIVE AD BANNER 2 -->
-   
-    <!-- END NATIVE AD BANNER 2 -->
-
-
-    <section id="latest">
-
-      <div class="section-heading">
-        <h2>
-          Latest <span>Buzz</span>
-        </h2>
-
-        <small>
-          Explore what's trending
-        </small>
-      </div>
-
-
-      <div class="stories-grid">
-
-        <article class="story-card">
-          <div
-            class="story-image"
-            aria-hidden="true"
-          >
-            🔥
-          </div>
-
-          <div class="story-content">
-            <div class="story-category">
-              Viral Trends
-            </div>
-
-            <h3>
-              What Everyone Is Watching This Week
-            </h3>
-
-            <p>
-              Trending topics and popular online moments.
-            </p>
-          </div>
-        </article>
-
-
-        <article class="story-card">
-
-          <div
-            class="story-image"
-            aria-hidden="true"
-          >
-            ⚡
-          </div>
-
-          <div class="story-content">
-
-            <div class="story-category">
-              Popular Now
-            </div>
-
-            <h3>
-              The Stories Taking Over Social Media
-            </h3>
-
-            <p>
-              A look at the latest buzz from around the web.
-            </p>
-
-          </div>
-
-        </article>
-
-
-        <article class="story-card">
-
-          <div
-            class="story-image"
-            aria-hidden="true"
-          >
-            📈
-          </div>
-
-          <div class="story-content">
-
-            <div class="story-category">
-              Trending Today
-            </div>
-
-            <h3>
-              Discover What's Getting Attention Online
-            </h3>
-
-            <p>
-              Explore more stories making waves online.
-            </p>
-
-          </div>
-
-        </article>
-
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- Histats Counter -->
-  <div id="histats_counter"></div>
-
-  <noscript>
+    <!-- WATCH FULL VIDEO -->
     <a
-      href="https://www.histats.com/"
+      class="watch-full-button"
+      href=""
       target="_blank"
-      rel="noopener noreferrer"
-    >
-      <img
-        src="https://sstatic1.histats.com/0.gif?5044824&101"
-        alt="Histats visitor counter"
-        style="border:0;"
-      >
+      rel="noopener noreferrer">
+
+      <span>▶</span>
+      <span>Watch Full Video</span>
+      <span class="arrow">↗</span>
+
     </a>
-  </noscript>
 
+    <!-- VIDEO DESCRIPTION -->
+    <div class="video-caption">
+      <h2>🔥 Viral Video USA — Must Watch!</h2>
 
-  <footer id="footer">
+      <p>
+        Discover trending entertainment and viral moments
+        on NextWatchVidioUS.
+      </p>
 
-    <div class="footer-logo">
-      Viral<span>Pulse</span> USA
+      <p id="videoAddress" style="margin-top:8px"></p>
     </div>
 
-    <p>
-      Your daily destination for trending videos and viral stories.
+    <p class="notice">
+      The video will load after a 2-second delay.
+      If autoplay is blocked by your browser, press the Play button.
     </p>
 
-    <div class="footer-links">
-      <a href="/">Home</a>
-      <a href="#featured">Trending Videos</a>
-      <a href="#latest">Latest Stories</a>
-    </div>
+  </section>
 
-    <p>
-      © <span id="current-year"></span>
-      ViralPulse USA. All rights reserved.
-    </p>
+</main>
 
-  </footer>
+<footer>
+  <div class="container">
+    <strong>NextWatch<span style="color:#ff3158">VidioUS</span></strong>
+    <br>
+    Viral Videos • Trending USA
+    <br>
+    © <span id="year"></span> NextWatchVidioUS
+  </div>
+</footer>
+
+<!-- VIDEO, VIEWS, AND LIKES -->
+<script>
+(function() {
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  // CHANGE ONLY THIS VALUE TO USE A DIFFERENT VIDEO.
+  const VIDEO_ID = "qbEKjaBo1";
+  let video = VIDEO_ID;
+
+  // Validate the video URL so it only uses HTTP or HTTPS.
+  if (/^https?:\/\//i.test(video)) {
+    // Direct URL.
+  } else {
+    // Videy video ID.
+    if (!/^[a-zA-Z0-9_-]+$/.test(video)) {
+      video = VIDEO_ID;
+    }
+
+    video = "https://cdn.videy.co/" + video;
+  }
+
+  // Add the MP4 extension if it is missing.
+  if (!/\.mp4(?:[?#].*)?$/i.test(video)) {
+    video += ".mp4";
+  }
+
+  const player = document.getElementById("player");
+  const source = document.getElementById("videoSource");
+  const loader = document.getElementById("videoLoader");
+  const loaderText = document.getElementById("loaderText");
+  const spinner = document.getElementById("spinner");
+  const retryButton = document.getElementById("retryButton");
+
+  document.getElementById("videoAddress").textContent =
+    "Video ID: " + VIDEO_ID;
+
+  let finished = false;
+
+  function hideLoader() {
+    finished = true;
+    loader.style.display = "none";
+  }
+
+  function showRetry(message) {
+    loaderText.textContent = message;
+    spinner.style.display = "none";
+    retryButton.hidden = false;
+  }
+
+  function playVideo() {
+    if (finished) return;
+
+    player.play()
+      .then(function() {
+        hideLoader();
+      })
+      .catch(function() {
+        showRetry(
+          "Your video is ready. Press the button to start watching."
+        );
+      });
+  }
+
+  retryButton.addEventListener("click", function() {
+    retryButton.hidden = true;
+    spinner.style.display = "block";
+    loaderText.textContent = "Starting video...";
+
+    player.play()
+      .then(hideLoader)
+      .catch(function() {
+        showRetry(
+          "Unable to play the video. Try pressing Play again."
+        );
+      });
+  });
+
+  player.addEventListener("error", function() {
+    if (finished) return;
+
+    showRetry(
+      "The video failed to load. Check the video ID or URL."
+    );
+  });
+
+  // Wait 2 seconds before loading the video.
+  setTimeout(function() {
+
+    loaderText.textContent = "Loading video...";
+
+    source.src = video;
+    player.load();
+
+    if (player.readyState >= 3) {
+      playVideo();
+    } else {
+      player.addEventListener(
+        "canplay",
+        playVideo,
+        { once: true }
+      );
+    }
+
+  }, 2000);
+
+  // Views and likes: adjust the initial values as needed.
+  let totalViews = 28400000;
+  let totalLikes = 54000;
+  let liked = false;
+
+  const viewElement = document.getElementById("viewCount");
+  const likeElement = document.getElementById("likeCount");
+  const likeButton = document.getElementById("likeButton");
+  const likeIcon = document.getElementById("likeIcon");
+
+  function formatCount(number) {
+    if (number >= 1000000) {
+      return (number / 1000000).toFixed(1) + "M";
+    }
+
+    if (number >= 1000) {
+      return (number / 1000).toFixed(1) + "K";
+    }
+
+    return number.toLocaleString("en-US");
+  }
+
+  function updateStats() {
+    viewElement.textContent = formatCount(totalViews);
+    likeElement.textContent = formatCount(totalLikes);
+  }
+
+  likeButton.addEventListener("click", function() {
+    liked = !liked;
+    totalLikes += liked ? 1 : -1;
+
+    likeButton.classList.toggle("liked", liked);
+    likeButton.setAttribute("aria-pressed", String(liked));
+    likeIcon.textContent = liked ? "♥" : "♡";
+
+    updateStats();
+  });
+
+  // Add 1 view when the page is opened.
+  // This number is displayed locally and is not a server statistic.
+  totalViews += 1;
+  updateStats();
+
+})();
+</script>
+
+<!-- HISTATS COUNTER -->
+<div id="histats_counter"></div>
+
+<!-- HISTATS START -->
+<script type="text/javascript">
+var _Hasync = _Hasync || [];
+
+_Hasync.push([
+  'Histats.start',
+  '1,5044704,4,9,110,60,00011111'
+]);
+
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+
+(function() {
+  var hs = document.createElement('script');
+  hs.type = 'text/javascript';
+  hs.async = true;
+  hs.src = 'https://s10.histats.com/js15_as.js';
+
+  (
+    document.getElementsByTagName('head')[0] ||
+    document.getElementsByTagName('body')[0]
+  ).appendChild(hs);
+})();
+</script>
+
+<noscript>
+  <a href="https://www.histats.com/" target="_blank"
+     rel="noopener noreferrer">
+    <img
+      src="https://sstatic1.histats.com/0.gif?5044704&101"
+      alt="Website statistics"
+      border="0">
+  </a>
+</noscript>
+<!-- HISTATS END -->
+
+</body>
+</html>
